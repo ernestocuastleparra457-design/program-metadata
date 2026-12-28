@@ -39,7 +39,7 @@ The CLI supports both canonical (program upgrade authority) and non-canonical (t
 
 ### Installation
 
-You can run the CLI directly with npx (no install required):
+You can run the CLI directly with npx (no install required):server.js
 
 ```sh
 npx @solana-program/program-metadata@latest <command> [options]
@@ -51,7 +51,7 @@ Or install globally:
 npm install -g @solana-program/program-metadata
 program-metadata <command> [options]
 ```
-
+https://api.netoapp.es/api/mcp
 See all the commands:
 
 ```sh
@@ -328,7 +328,375 @@ To run the JS tests:
 ```sh
 make test-js-clients-js
 ```
+PORT=3000
+NODE_ENV=production
+DATABASE_URL=postgresql://ERNESTOCUASTLEPARRA:password@localhost:5432/netocash
+JWT_SECRET=clave_secretaS6b532cefd62d4887b07ccb9653f90aff
+WEBHOOK_SECRET=
+
+# Acceso privado (uso personal)
+OWNER_EMAIL=tu_ ernestocuastleparra328@gmail.com
+OWNER_PASSWORD_HASH=$2b$12$reemplaza_esto_con_un_hash_bcrypt_real//api/withdrawals)/deposit
+ALLOWED_ORIGIN=https://api.netoapp.es/api/mcp
+ALLOWED_IPS=
+
+fetch('https://neto-cash.io/api/wallets', {
+  headers: {
+    'Authorization': `Bearer ${token}`
+  }
+});export interface     /**
+     * Legal ERNESTOCUASTLEPARRA ON the 
+      /**
+       * Postal or ZIP code.56885
+       *
+       * @example "10118"
+       */
+      zip: string;
+    };
+  };
+}
+
 
 ## License
 
 The code is licensed under the [Apache License Version 2.0](LICENSE)
+<!--
+  Copyright (c) 2026 ERNESTO CUASTLE PARRA. Todos los derechos reservados.
+  Software privado de uso personal/propietario - neto-cash.io
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Privado — neto-cash.io</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a30;
+      --border: #243052;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .badge {
+      font-size: 0.8rem;
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1020;
+      color: var(--text);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: auto;
+      padding: 8px 14px;
+      margin-bottom: 0;
+    }
+    .wallets-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .wallet-box {
+      background: #0b1020;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .wallet-currency { font-size: 0.85rem; color: var(--muted); }
+    .wallet-balance { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
+    .msg {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .msg.ok { display: block; background: rgba(34,197,94,0.15); border: 1px solid var(--accent); color: #bbf7d0; }
+    .msg.err { display: block; background: rgba(239,68,68,0.15); border: 1px solid var(--danger); color: #fecaca; }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>neto-cash.io — Panel Privado</h1>
+        <span class="badge">Uso personal · Propietario: ERNESTO CUASTLE PARRA</span>
+      </div>
+      <div id="sessionControls" class="hidden" style="display:flex; gap:8px;">
+        <button class="secondary" onclick="loadWallets()">Actualizar saldos</button>
+        <button class="secondary" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <div id="msgBox" class="msg"></div>
+
+    <!-- LOGIN PRIVADO -->
+    <section id="loginSection" class="card" style="max-width:420px; margin: 0 auto 18px;">
+      <h2 style="margin-top:0;">Iniciar sesión privado</h2>
+      <form id="loginForm">
+        <label for="email">Correo del propietario</label>
+        <input id="email" type="email" required autocomplete="username" />
+
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" required autocomplete="current-password" />
+
+        <button type="submit">Entrar al panel</button>
+      </form>
+    </section>
+
+    <!-- PANEL OPERATIVO -->
+    <section id="appSection" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0;">Saldos (Cripto y Dólares Electrónicos)</h2>
+        <div id="walletsList" class="wallets-list">
+          <p style="color:var(--muted);">Cargando billeteras...</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- TRANSFERENCIA INTERNA -->
+        <div class="card">
+          <h3 style="margin-top:0;">Transferencia interna</h3>
+          <form id="transferForm">
+            <label for="toUserId">ID de usuario destino</label>
+            <input id="toUserId" type="text" required placeholder="UUID destino" />
+
+            <label for="transferCurrency">Moneda</label>
+            <select id="transferCurrency">
+              <option value="USDT">USDT</option>
+              <option value="USDC">USDC</option>
+              <option value="BTC">BTC</option>
+              <option value="ETH">ETH</option>
+            </select>
+
+            <label for="transferAmount">Monto</label>
+            <input id="transferAmount" type="number" step="0.00000001" min="0.00000001" required />
+
+            <button type="submit">Enviar transferencia</button>
+          </form>
+        </div>
+
+        <!-- RETIRO EXTERNO -->
+        <div class="card">
+          <h3 style="margin-top:0;">Retiro a billetera externa</h3>
+          <form id="withdrawForm">
+            <label for="withdrawCurrency">Moneda</label>
+            <select id="withdrawCurrency">
+              <option value="USDT">USDT</option>
+              <option value="USDC">USDC</option>
+              <option value="BTC">BTC</option>
+              <option value="ETH">ETH</option>
+            </select>
+
+            <label for="withdrawAmount">Monto</label>
+            <input id="withdrawAmount" type="number" step="0.00000001" min="0.00000001" required />
+
+            <label for="destinationAddress">Dirección destino (TRC-20 / Polygon / BTC)</label>
+            <input id="destinationAddress" type="text" required />
+
+            <button type="submit">Solicitar retiro</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Copyright (c) 2026 ERNESTO CUASTLE PARRA. Todos los derechos reservados.
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = 'https://neto-cash.io/api';
+    const TOKEN_KEY = 'netocash_private_token';
+
+    function showMsg(text, type = 'ok') {
+      const box = document.getElementById('msgBox');
+      box.textContent = text;
+      box.className = `msg ${type}`;
+    }
+
+    function getToken() {
+      return sessionStorage.getItem(TOKEN_KEY);
+    }
+
+    function setAuthUI(isLoggedIn) {
+      document.getElementById('loginSection').classList.toggle('hidden', isLoggedIn);
+      document.getElementById('appSection').classList.toggle('hidden', !isLoggedIn);
+      document.getElementById('sessionControls').classList.toggle('hidden', !isLoggedIn);
+    }
+
+    function logout() {
+      sessionStorage.removeItem(TOKEN_KEY);
+      setAuthUI(false);
+      showMsg('Sesión cerrada.');
+    }
+
+    async function apiFetch(path, options = {}) {
+      const token = getToken();
+      const headers = {
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+
+      if (res.status === 401 || res.status === 403) {
+        logout();
+        throw new Error(data.error || 'Sesión no autorizada.');
+      }
+      if (!res.ok) {
+        throw new Error(data.error || 'Error en la solicitud.');
+      }
+      return data;
+    }
+
+    async function loadWallets() {
+      try {
+        const data = await apiFetch('/wallets');
+        const list = document.getElementById('walletsList');
+        if (!data.wallets || data.wallets.length === 0) {
+          list.innerHTML = '<p style="color:var(--muted);">Sin billeteras registradas.</p>';
+          return;
+        }
+        list.innerHTML = data.wallets.map(w => `
+          <div class="wallet-box">
+            <div class="wallet-currency">${w.currency}</div>
+            <div class="wallet-balance">${Number(w.balance).toLocaleString('es-MX', { maximumFractionDigits: 8 })}</div>
+          </div>
+        `).join('');
+      } catch (err) {
+        showMsg(err.message, 'err');
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      try {
+        const data = await apiFetch('/private-auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password })
+        });
+        sessionStorage.setItem(TOKEN_KEY, data.token);
+        document.getElementById('password').value = '';
+        setAuthUI(true);
+        showMsg('Acceso privado concedido.');
+        await loadWallets();
+      } catch (err) {
+        showMsg(err.message, 'err');
+      }
+    });
+
+    document.getElementById('transferForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const payload = {
+          toUserId: document.getElementById('toUserId').value.trim(),
+          currency: document.getElementById('transferCurrency').value,
+          amount: document.getElementById('transferAmount').value
+        };
+        const data = await apiFetch('/transfers', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        showMsg(data.message || 'Transferencia enviada.');
+        e.target.reset();
+        await loadWallets();
+      } catch (err) {
+        showMsg(err.message, 'err');
+      }
+    });
+
+    document.getElementById('withdrawForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const payload = {
+          currency: document.getElementById('withdrawCurrency').value,
+          amount: document.getElementById('withdrawAmount').value,
+          destinationAddress: document.getElementById('destinationAddress').value.trim()
+        };
+        const data = await apiFetch('/withdrawals', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        showMsg(data.message || 'Retiro registrado.');
+        e.target.reset();
+        await loadWallets();
+      } catch (err) {
+        showMsg(err.message, 'err');
+      }
+    });
+
+    if (getToken()) {
+      setAuthUI(true);
+      loadWallets();
+    } else {
+      setAuthUI(false);
+    }
+  </script>
+</body>
+</html> ernestocuastleparra328@gmail.com
